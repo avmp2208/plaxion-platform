@@ -301,7 +301,7 @@ Common non-sensitive environment variables shared by api/ingestion/migration
 - name: Database__AutoMigrate
   value: {{ .Values.config.database.autoMigrate | default false | toString | quote }}
 - name: Database__FailOnPendingMigrations
-  value: {{ .Values.config.database.failOnPendingMigrations | default true | toString | quote }}
+  value: {{ .Values.config.database.failOnPendingMigrations | toString | quote }}
 - name: Aggregation__Interval
   value: {{ .Values.config.aggregation.interval | default "00:01:00" | quote }}
 - name: Aggregation__BucketSize
@@ -376,7 +376,7 @@ Maps 1:1 to Platform's Authentication / Authorization:* / Dashboard:Oidc configu
 - name: Authentication__Enabled
   value: {{ $auth.enabled | default false | toString | quote }}
 - name: Authentication__RequireHttpsMetadata
-  value: {{ $auth.oidc.requireHttpsMetadata | default true | toString | quote }}
+  value: {{ $auth.oidc.requireHttpsMetadata | toString | quote }}
 - name: Authentication__AllowAnonymousProduction
   value: {{ $auth.allowAnonymousProduction | default false | toString | quote }}
 {{- if $auth.oidc.authority }}
