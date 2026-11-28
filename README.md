@@ -67,8 +67,8 @@ Chart version `0.3.0` · App version `0.3.0` · Kubernetes 1.25+ · Helm 3.10+.
 ## Quick start
 
 ```bash
-helm upgrade --install plaxion charts/plaxion-platform \
-  -n plaxion --create-namespace \
+helm upgrade --install plaxion-platform charts/plaxion-platform \
+  -n plaxion-platform --create-namespace \
   -f examples/values-simple.yaml
 ```
 
